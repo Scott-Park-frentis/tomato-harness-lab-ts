@@ -8,9 +8,9 @@ tasksRouter.get('/', (_req, res) => {
 });
 
 tasksRouter.post('/', (req, res) => {
-  const { title, due } = req.body ?? {};
+  const { title, due, assigneeId } = req.body ?? {};
   try {
-    res.status(201).json(createTask({ title, due }));
+    res.status(201).json(createTask({ title, due, assigneeId }));
   } catch (err) {
     if (err instanceof ValidationError) {
       res.status(400).json({ error: err.message });

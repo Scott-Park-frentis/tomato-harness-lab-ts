@@ -7,6 +7,7 @@ export interface Task {
   title: string;
   due?: string; // YYYY-MM-DD · 없으면 마감일 없음
   status: Status;
+  assigneeId?: number; // 담당자 사원 ID · 없으면 담당자 미지정
 }
 
 export class ValidationError extends Error {}
@@ -17,12 +18,12 @@ let tasks: Task[] = [];
 let nextId = 1;
 
 /** 할 일 저장 */
-export function createTask(input: { title: string; due?: string }): Task {
+export function createTask(input: { title: string; due?: string; assigneeId?: number }): Task {
   const title = input.title;
   if (typeof title !== 'string' || title.length < 1 || title.length > 100) {
     throw new ValidationError('제목은 1~100자여야 합니다');
   }
-  const task: Task = { id: nextId++, title, due: input.due, status: 'todo' };
+  const task: Task = { id: nextId++, title, due: input.due, status: 'todo', assigneeId: input.assigneeId };
   tasks.push(task);
   return task;
 }
