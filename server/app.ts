@@ -2,6 +2,7 @@ import express, { type NextFunction, type Request, type Response } from 'express
 import { tasksRouter } from '../tasks/index';
 import { notifyRouter } from '../notify/routes';
 import { filesRouter } from '../files/index';
+import { commentsRouter } from '../comments/routes';
 import { log } from './log';
 
 export function createApp() {
@@ -18,6 +19,7 @@ export function createApp() {
 
   app.use('/api/tasks', tasksRouter);
   app.use('/api/tasks', filesRouter);
+  app.use('/api/tasks', commentsRouter);
   app.use('/api/notify', notifyRouter);
 
   app.use((err: Error, req: Request, res: Response, _next: NextFunction) => {

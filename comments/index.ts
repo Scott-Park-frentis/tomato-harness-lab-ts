@@ -22,3 +22,11 @@ export function addComment(taskId: number, author: string, body: string): Commen
 export function listComments(taskId: number): Comment[] {
   return comments.filter((c) => c.taskId === taskId);
 }
+
+/** 댓글 삭제 */
+export function deleteComment(id: number): boolean {
+  const i = comments.findIndex((c) => c.id === id);
+  if (i < 0) return false;
+  comments.splice(i, 1);
+  return true;
+}
