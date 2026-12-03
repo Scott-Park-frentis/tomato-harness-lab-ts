@@ -22,7 +22,7 @@ export function createTask(input: { title: string; due?: string }): Task {
   if (typeof title !== 'string' || title.length < 1 || title.length > 100) {
     throw new ValidationError('제목은 1~100자여야 합니다');
   }
-  const task: Task = { id: nextId++, title, due: input.due, status: 'todo' };
+  const task: Task = { id: nextId++, title: title.trim(), due: input.due, status: 'todo' };
   tasks.push(task);
   return task;
 }
