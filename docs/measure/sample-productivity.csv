@@ -1,0 +1,4 @@
+task_id,method,start,end,edits,tests_pass,cost_usd,note
+bug-1,prompt,2026-12-07 09:20,2026-12-07 09:24,3,yes,0.41,예시 값
+test-1,prompt,2026-12-07 09:50,2026-12-07 09:51,0,,,시험
+bug-2,harness,2026-12-07 13:10,2026-12-07 13:18,1,yes,2.77,예시 값
